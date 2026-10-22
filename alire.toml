@@ -27,7 +27,12 @@ project-files = ["build/gnat/sdlada.gpr"] #, "build/gnat/"]
   macports = { SDL_PLATFORM = "macos_ports" }
   '...'    = { SDL_PLATFORM = "macosx" }
 
+# FreeBSD's base make is BSD make; the build files require GNU make.
 [[actions]]
+[actions.'case(os)'.freebsd]
+  type = "pre-build"
+  command = ["gmake", "-C", "./build/gnat", "tools"]
+[actions.'case(os)'.'...']
   type = "pre-build"
   command = ["make", "-C", "./build/gnat", "tools"]
 
