@@ -6,7 +6,7 @@
 --  Mouse specific events.
 --------------------------------------------------------------------------------------------------------------------
 with Ada.Unchecked_Conversion;
-with Interfaces;
+with Interfaces.C;
 with SDL.Video.Windows;
 
 package SDL.Events.Mice is
@@ -112,7 +112,7 @@ package SDL.Events.Mice is
    type Wheel_Directions is (Normal, Flipped) with
      Convention => C;
 
-   type Wheel_Precise_Values is new Float with
+   type Wheel_Precise_Values is new Interfaces.C.C_float with
      Convention => C,
      Size => 32;
 
