@@ -32,7 +32,7 @@ package SDL is
      Enable_Timer or Enable_Audio or Enable_Video or Enable_Joystick or Enable_Haptic or
      Enable_Game_Controller or Enable_Events or Enable_No_Parachute;
 
-   Enable_Screen renames Enable_Video;  --  Deprecated.
+   Enable_Screen : Init_Flags renames Enable_Video;  --  Deprecated.
 
    --  Coordinates are for positioning things.
    subtype Coordinate is C.int;
